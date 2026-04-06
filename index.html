@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yanis Benaibouche | Portfolio Développeur</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --bg: #050a18;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --code-bg: #011627;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--text); 
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND --- */
+        .bg-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 210, 255, 0.07) 0%, transparent 60%);
+            z-index: -1;
+        }
+
+        .container { max-width: 1100px; margin: auto; padding: 0 25px; }
+
+        /* --- HERO --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3.5rem, 10vw, 6.5rem);
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .glitch-text {
+            font-size: 1.2rem;
+            color: var(--primary);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 20px auto;
+            color: var(--text-muted);
+        }
+
+        /* --- PROJETS --- */
+        section { padding: 80px 0; }
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center; gap: 20px;
+        }
+        .section-title::after { content: ''; height: 1px; flex: 1; background: rgba(255,255,255,0.1); }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .code-window {
+            background: var(--code-bg);
+            border-radius: 12px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--primary);
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        /* --- SKILLS --- */
+        .skill-badge {
+            background: rgba(255,255,255,0.05);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- CONTACT --- */
+        .contact-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #000;
+            padding: 16px 35px;
+            border-radius: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+        .contact-btn:hover { transform: scale(1.03); box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3); }
+
+        footer { padding: 60px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header>
+        <div class="container">
+            <p class="glitch-text">Portfolio 2026</p>
+            <h1>YANIS.BENAIBOUCHE</h1>
+            <p class="hero-desc">Étudiant en <strong>BUT Informatique</strong> à l'IUT d'Orsay (Paris-Saclay). Expertise en bases de données et développement web.</p>
+            <div style="margin-top: 30px;">
+                <a href="#contact" class="contact-btn">Me Contacter</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section id="projects">
+            <h2 class="section-title">Mes Projets</h2>
+            <div class="projects-grid">
+                
+                <div class="card">
+                    <i class="fas fa-database" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;"></i>
+                    <h3>JMusique SQL</h3>
+                    <p style="color: var(--text-muted);">Architecture de base de données relationnelle optimisée pour un service musical.</p>
+                    
+                    <div class="code-window">
+                        <span style="color:#c792ea">SELECT</span> * <span style="color:#c792ea">FROM</span> Tracks<br>
+                        <span style="color:#c792ea">JOIN</span> Artists <span style="color:#c792ea">ON</span> tracks.art_id = artists.id;
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--primary);">#PostgreSQL #MCD #SQL</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-desktop" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;"></i>
+                    <h3>Site Agence Voyage</h3>
+                    <p style="color: var(--text-muted);">Conception d'une plateforme web interactive pour la gestion de séjours.</p>
+                    
+                    <div class="code-window">
+                        &lt;div <span style="color:#f07178">class</span>="dest-card"&gt;<br>
+                        &nbsp;&nbsp;{{ destination.name }}<br>
+                        &lt;/div&gt;
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--primary);">#HTML #CSS #JavaScript</p>
+                </div>
+
+                <div class="card">
+                    <i class="fas fa-microchip" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;"></i>
+                    <h3>Ingénierie SIN</h3>
+                    <p style="color: var(--text-muted);">Projets de fin d'études en STI2D : Prototypage et systèmes embarqués.</p>
+                    <div style="margin: 20px 0; text-align: center; opacity: 0.2;">
+                        <i class="fas fa-tools fa-3x"></i>
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--primary);">#SolidWorks #Arduino #STI2D</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Stack Technique</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+                <div class="skill-badge">Python</div>
+                <div class="skill-badge">SQL (PostgreSQL)</div>
+                <div class="skill-badge">JavaScript</div>
+                <div class="skill-badge">C++</div>
+                <div class="skill-badge">HTML / CSS</div>
+                <div class="skill-badge">SolidWorks</div>
+            </div>
+        </section>
+
+        <section id="contact" style="text-align: center;">
+            <h2 class="section-title" style="justify-content: center;">Contact</h2>
+            <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px;">Disponible pour alternance ou projets passionnants.</p>
+            
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                <a href="tel:0660697630" class="contact-btn">
+                    <i class="fas fa-phone-alt" style="margin-right: 10px;"></i> 06 60 69 76 30
+                </a>
+
+                <a href="mailto:yanis.benaibouche1@gmail.com" class="contact-btn" style="background: transparent; color: var(--primary); border: 2px solid var(--primary);">
+                    <i class="fas fa-envelope" style="margin-right: 10px;"></i> yanis.benaibouche1@gmail.com
+                </a>
+            </div>
+            <p style="margin-top: 30px; color: var(--text-muted); font-size: 0.9rem;">Localisation : Île-de-France</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Yanis Benaibouche - IUT d'Orsay - Paris-Saclay</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6;">Français | Arabe | Kabyle</p>
+    </footer>
+
+</body>
+</html>
